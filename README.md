@@ -1,0 +1,71 @@
+# 🧪 Zoonotic Validation Pipeline
+
+Pipeline en **Python** para validar las **reglas generales** de un Excel de agentes zoonóticos y generar informes de calidad de datos.
+
+---
+
+## ✅ Funcionalidad principal
+
+Este proyecto realiza validaciones automáticas sobre un fichero Excel, comprobando:
+
+### ✔ Validaciones de estructura
+- Presencia de **columnas obligatorias**
+- Número y tipo de columnas esperadas
+
+### ✔ Validaciones de contenido
+- `repCountry` debe ser: **ES** o **Spain**
+- `lang` debe ser: **EN** o **English**
+- `repYear` configurable desde `config.py`
+
+### ✔ Validaciones numéricas
+- Enteros sin separadores de miles
+- Decimales usando solo `.` como separador
+- Rechazo de comas como separador decimal
+
+### ✔ Salidas generadas
+
+El pipeline genera tres ficheros:
+
+| Fichero | Descripción |
+|---------|-------------|
+| **errores_validaciones_generales.xlsx** | Listado de errores de validación |
+| **mi_excel_zoonoticos_marcado.xlsx** | Excel original con filas marcadas |
+| **informe_errores_validacion.docx** | Informe Word con el resumen de errores |
+
+---
+
+## 📁 Estructura del proyecto
+
+- `main.py`: punto de entrada
+- `zoonotic_validator/config.py`: configuración central
+- `zoonotic_validator/models.py`: modelo de error
+- `zoonotic_validator/utils.py`: utilidades comunes
+- `zoonotic_validator/validators.py`: reglas de validación
+- `zoonotic_validator/outputs.py`: generación de ficheros de salida
+- `zoonotic_validator/pipeline.py`: ejecución completa del pipeline
+
+## Instalación
+```bash
+pip install -r requirements.txt
+```
+
+## Ejecución
+Edita `main.py` si quieres cambiar:
+- `input_file`
+- `sheet_to_validate`
+- nombres de los outputs
+
+Luego ejecuta:
+
+```bash
+python main.py
+```
+
+## Columnas esperadas
+```text
+recId, repYear, repCountry, lang, zoonosis_param, matrix, sampStage,
+sampOrig, sampType, sampContext, sampler, progSampStrategy, sampUnit,
+sampWeight, sampWeightUnit, totUnitsTested, totUnitsPositive, anMethCode
+```
+=======
+# zoonotic_validation_pipeline
